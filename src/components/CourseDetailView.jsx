@@ -8,8 +8,6 @@ import Icon from './Icon.jsx'
 export default function CourseDetailView({ course, onBack, contact, brochureHref }) {
   const pg = course.page || null
   const [feat, setFeat] = useState(0)
-  const waText = encodeURIComponent(`Hi ThoughtFlows, I'm interested in the ${course.title} (${course.code}) course. Please share the details.`)
-  const waLink = `https://wa.me/${contact.phoneDigits}?text=${waText}`
   const brochureProps = { href: brochureHref, download: true }
 
   const jump = (id) => {
@@ -79,7 +77,6 @@ export default function CourseDetailView({ course, onBack, contact, brochureHref
           {course.priceNote && <p className="cd-pricenote">{course.priceNote} · exam fee (where applicable) is separate.</p>}
           <div className="cd-hero__ctas">
             <a className="cd-btn cd-btn--accent" {...brochureProps}><Icon name="download" /> Download Brochure</a>
-            <a className="cd-btn cd-btn--glass" href={waLink} target="_blank" rel="noreferrer"><Icon name="message" /> Enquire now</a>
           </div>
         </div>
       </section>
